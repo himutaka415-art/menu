@@ -1,0 +1,140 @@
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap');
+  .vc-wrap { font-family: 'Zen Kaku Gothic New', sans-serif; background: #F9F4EC; color: #3D2B1F; padding: 2.5rem 2rem; max-width: 860px; margin: 0 auto; }
+  .vc-header { text-align: center; margin-bottom: 2.5rem; border-bottom: 1px solid #C9A97A; padding-bottom: 2rem; }
+  .vc-logo-text { font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 500; color: #3D2B1F; margin-bottom: 0.2rem; letter-spacing: 0.08em; }
+  .vc-logo-sub { font-family: 'Cormorant Garamond', serif; font-size: 13px; letter-spacing: 0.35em; color: #9B6E3E; text-transform: uppercase; margin-bottom: 0.6rem; }
+  .vc-title { font-family: 'Cormorant Garamond', serif; font-size: 18px; font-weight: 400; color: #9B6E3E; margin: 0 0 0.3rem; letter-spacing: 0.1em; }
+  .vc-subtitle { font-size: 13px; color: #B08A60; letter-spacing: 0.15em; }
+  .vc-section { margin-bottom: 2rem; }
+  .vc-section-title { font-family: 'Cormorant Garamond', serif; font-size: 18px; font-weight: 500; color: #9B6E3E; letter-spacing: 0.2em; border-left: 2px solid #C9A97A; padding-left: 10px; margin-bottom: 1rem; }
+  .vc-table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  .vc-table thead tr { background: #EDE3D4; }
+  .vc-table thead th { padding: 10px 12px; text-align: left; font-weight: 500; color: #7A4F2E; font-size: 13px; letter-spacing: 0.1em; }
+  .vc-table tbody tr { border-bottom: 0.5px solid #DDD0BB; }
+  .vc-table tbody tr:last-child { border-bottom: none; }
+  .vc-table tbody td { padding: 12px 12px; color: #3D2B1F; vertical-align: top; line-height: 1.6; }
+  .vc-table .name { font-weight: 500; color: #5C3520; }
+  .vc-table .desc { color: #6B4E35; font-size: 14px; }
+  .vc-table .time { color: #9B6E3E; white-space: nowrap; }
+  .vc-table .price { font-family: 'Cormorant Garamond', serif; font-size: 18px; color: #7A4F2E; font-weight: 500; white-space: nowrap; text-align: right; }
+  .vc-table .consult { font-size: 14px; color: #9B6E3E; }
+  .vc-opt-card { background: #EDE3D4; border-radius: 6px; padding: 14px 16px; margin-bottom: 2rem; }
+  .vc-opt-name { font-size: 15px; font-weight: 500; color: #5C3520; margin-bottom: 4px; }
+  .vc-opt-desc { font-size: 13px; color: #7A5040; line-height: 1.5; }
+  .vc-opt-price { font-family: 'Cormorant Garamond', serif; font-size: 16px; color: #7A4F2E; margin-top: 6px; }
+  .vc-note { background: #EDE3D4; border-left: 3px solid #C9A97A; padding: 14px 16px; border-radius: 0 6px 6px 0; margin-top: 1rem; }
+  .vc-note p { font-size: 14px; color: #6B4E35; margin: 0; line-height: 1.7; }
+  .vc-note strong { color: #5C3520; }
+  .vc-other { background: #F2EAD8; border: 0.5px solid #C9A97A; border-radius: 8px; padding: 16px 20px; margin-bottom: 2rem; }
+  .vc-other-title { font-family: 'Cormorant Garamond', serif; font-size: 17px; font-weight: 500; color: #7A4F2E; margin-bottom: 8px; letter-spacing: 0.1em; }
+  .vc-other-body { font-size: 14px; color: #6B4E35; line-height: 1.9; }
+  .badge-featured { display: inline-block; background: #C9A97A; color: #FDF8F0; font-size: 11px; letter-spacing: 0.08em; padding: 2px 8px; border-radius: 3px; margin-left: 6px; vertical-align: middle; }
+
+  .vc-tier-intro { font-size: 14px; color: #7A5040; line-height: 1.8; margin-bottom: 1rem; background: #F2EAD8; border-radius: 6px; padding: 12px 16px; }
+</style>
+
+<div class="vc-wrap">
+  <div class="vc-header">
+    <div class="vc-logo-text">ヒムタカ Mobile ACP</div>
+    <div class="vc-logo-sub">出張専門 · Voice Care Acupuncture</div>
+    <div class="vc-title">声のケア鍼灸・手技療法</div>
+    <div class="vc-subtitle">施術メニュー &amp; 料金表</div>
+  </div>
+
+  <div class="vc-section">
+    <div class="vc-section-title">施術コース</div>
+    <div class="vc-tier-intro">
+      パフォーマー・ビジネス・教育職・一般の方まで、どなたでもご利用いただけます。<br>
+      お悩みの部位や施術の深さに合わせて、3つのコースからお選びください。
+    </div>
+    <table class="vc-table">
+      <thead>
+        <tr>
+          <th style="width:30%">コース</th>
+          <th>内容</th>
+          <th style="width:10%">時間</th>
+          <th style="width:14%">料金</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="name">ディープケア</td>
+          <td class="desc">鍼灸に加えてストレッチ・手技療法を組み合わせた、最も深いアプローチ。本番前の仕上げや、根本からのケアに。</td>
+          <td class="time">約90分</td>
+          <td class="price">¥15,000</td>
+        </tr>
+        <tr>
+          <td class="name">ベーシックケア</td>
+          <td class="desc">鍼灸を中心に全身を整えます。声・体のバランスを調整し、疲労回復・コンディション維持に対応。</td>
+          <td class="time">約60分</td>
+          <td class="price">¥11,000</td>
+        </tr>
+        <tr>
+          <td class="name">ピンポイントケア</td>
+          <td class="desc">気になる部位に絞って集中ケア。声枯れ・首こり・肩など、お悩みの箇所に直接アプローチ。部位数に応じて料金が変わります。</td>
+          <td class="time">約45分</td>
+          <td class="price" style="font-size:13px;">¥5,500〜¥8,800</td>
+        </tr>
+        <tr>
+          <td class="name">
+            トライアルコース<span class="badge-featured">初回おすすめ</span>
+          </td>
+          <td class="desc">カウンセリング＋声のケア体験。お悩みをしっかりお聞きし、あなたに合ったケアをご提案します。</td>
+          <td class="time">約90分</td>
+          <td class="price">¥8,800</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="vc-section">
+    <div class="vc-section-title">法人・現場出張メニュー</div>
+    <table class="vc-table">
+      <thead>
+        <tr>
+          <th style="width:30%">メニュー</th>
+          <th>内容</th>
+          <th style="width:10%">時間</th>
+          <th style="width:12%">料金</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="name">劇場・ライブ帯同プラン</td>
+          <td class="desc">公演期間中の定期ケア（現場待機込み）</td>
+          <td class="time consult">要相談</td>
+          <td class="price" style="font-size:12px;">¥30,000〜/日</td>
+        </tr>
+        <tr>
+          <td class="name">スタジオ出張ケア</td>
+          <td class="desc">収録・レコーディング現場への出張</td>
+          <td class="time">約60〜90分</td>
+          <td class="price" style="font-size:12px;">¥15,000〜</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="vc-section">
+    <div class="vc-section-title">オプション</div>
+    <div class="vc-opt-card">
+      <div class="vc-opt-name">出張交通費</div>
+      <div class="vc-opt-desc">施術場所（自宅・スタジオ・劇場・ホテル・オフィス）への交通費は別途実費をいただきます。</div>
+      <div class="vc-opt-price">¥1,000〜3,000</div>
+    </div>
+  </div>
+
+  <div class="vc-other">
+    <div class="vc-other-title">声以外のお悩みについて</div>
+    <div class="vc-other-body">
+      腰痛・肩こり・頭痛・自律神経の乱れ・疲労感など、声以外の不調にも幅広く対応しております。<br>
+      鍼灸・手技療法を通じて、体全体のバランスを整えることで、パフォーマンス向上とQOL改善をサポートします。<br>
+      お気軽にご相談ください。
+    </div>
+  </div>
+
+  <div class="vc-note">
+    <p><strong>トライアルコース</strong>からのご利用をおすすめしています。カウンセリングで声のお悩みをしっかりお聞きします。</p>
+  </div>
+</div>
