@@ -1,140 +1,1999 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>施術メニュー | ヒムタカ Mobile ACP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap');
-  .vc-wrap { font-family: 'Zen Kaku Gothic New', sans-serif; background: #F9F4EC; color: #3D2B1F; padding: 2.5rem 2rem; max-width: 860px; margin: 0 auto; }
-  .vc-header { text-align: center; margin-bottom: 2.5rem; border-bottom: 1px solid #C9A97A; padding-bottom: 2rem; }
-  .vc-logo-text { font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 500; color: #3D2B1F; margin-bottom: 0.2rem; letter-spacing: 0.08em; }
-  .vc-logo-sub { font-family: 'Cormorant Garamond', serif; font-size: 13px; letter-spacing: 0.35em; color: #9B6E3E; text-transform: uppercase; margin-bottom: 0.6rem; }
-  .vc-title { font-family: 'Cormorant Garamond', serif; font-size: 18px; font-weight: 400; color: #9B6E3E; margin: 0 0 0.3rem; letter-spacing: 0.1em; }
-  .vc-subtitle { font-size: 13px; color: #B08A60; letter-spacing: 0.15em; }
-  .vc-section { margin-bottom: 2rem; }
-  .vc-section-title { font-family: 'Cormorant Garamond', serif; font-size: 18px; font-weight: 500; color: #9B6E3E; letter-spacing: 0.2em; border-left: 2px solid #C9A97A; padding-left: 10px; margin-bottom: 1rem; }
-  .vc-table { width: 100%; border-collapse: collapse; font-size: 15px; }
-  .vc-table thead tr { background: #EDE3D4; }
-  .vc-table thead th { padding: 10px 12px; text-align: left; font-weight: 500; color: #7A4F2E; font-size: 13px; letter-spacing: 0.1em; }
-  .vc-table tbody tr { border-bottom: 0.5px solid #DDD0BB; }
-  .vc-table tbody tr:last-child { border-bottom: none; }
-  .vc-table tbody td { padding: 12px 12px; color: #3D2B1F; vertical-align: top; line-height: 1.6; }
-  .vc-table .name { font-weight: 500; color: #5C3520; }
-  .vc-table .desc { color: #6B4E35; font-size: 14px; }
-  .vc-table .time { color: #9B6E3E; white-space: nowrap; }
-  .vc-table .price { font-family: 'Cormorant Garamond', serif; font-size: 18px; color: #7A4F2E; font-weight: 500; white-space: nowrap; text-align: right; }
-  .vc-table .consult { font-size: 14px; color: #9B6E3E; }
-  .vc-opt-card { background: #EDE3D4; border-radius: 6px; padding: 14px 16px; margin-bottom: 2rem; }
-  .vc-opt-name { font-size: 15px; font-weight: 500; color: #5C3520; margin-bottom: 4px; }
-  .vc-opt-desc { font-size: 13px; color: #7A5040; line-height: 1.5; }
-  .vc-opt-price { font-family: 'Cormorant Garamond', serif; font-size: 16px; color: #7A4F2E; margin-top: 6px; }
-  .vc-note { background: #EDE3D4; border-left: 3px solid #C9A97A; padding: 14px 16px; border-radius: 0 6px 6px 0; margin-top: 1rem; }
-  .vc-note p { font-size: 14px; color: #6B4E35; margin: 0; line-height: 1.7; }
-  .vc-note strong { color: #5C3520; }
-  .vc-other { background: #F2EAD8; border: 0.5px solid #C9A97A; border-radius: 8px; padding: 16px 20px; margin-bottom: 2rem; }
-  .vc-other-title { font-family: 'Cormorant Garamond', serif; font-size: 17px; font-weight: 500; color: #7A4F2E; margin-bottom: 8px; letter-spacing: 0.1em; }
-  .vc-other-body { font-size: 14px; color: #6B4E35; line-height: 1.9; }
-  .badge-featured { display: inline-block; background: #C9A97A; color: #FDF8F0; font-size: 11px; letter-spacing: 0.08em; padding: 2px 8px; border-radius: 3px; margin-left: 6px; vertical-align: middle; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
 
-  .vc-tier-intro { font-size: 14px; color: #7A5040; line-height: 1.8; margin-bottom: 1rem; background: #F2EAD8; border-radius: 6px; padding: 12px 16px; }
+/* ══════════════════════════════
+   SHARED TOKENS
+══════════════════════════════ */
+:root {
+  --gold:       #C9A96E;
+  --gold-light: #E8D5A3;
+  --gold-dim:   #7A6040;
+  --forest:     #2D4A3E;
+}
+
+body {
+  font-family: 'Noto Serif JP', serif;
+  font-weight: 400;
+  line-height: 1.8;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* ══════════════════════════════
+   GATE — コース診断
+══════════════════════════════ */
+#gate {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: #F9F4EC;
+  overflow-y: auto;
+  transition: opacity 0.5s ease, visibility 0.5s;
+}
+
+#gate.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.diag-wrap {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 4rem;
+}
+
+.diag-header {
+  text-align: center;
+  padding-bottom: 1.5rem;
+  margin-bottom: 2rem;
+  border-bottom: 1px solid #C9A97A;
+}
+
+.diag-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 26px;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  color: #3D2B1F;
+}
+
+.diag-logo-sub {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 12px;
+  letter-spacing: 0.35em;
+  color: #9B6E3E;
+  text-transform: uppercase;
+  margin: 4px 0 10px;
+}
+
+.diag-page-title {
+  font-size: 16px;
+  color: #9B6E3E;
+  letter-spacing: 0.12em;
+  font-family: 'Noto Serif JP', serif;
+  font-weight: 400;
+}
+
+.diag-step {
+  display: none;
+  animation: fadeUp 0.3s ease both;
+}
+
+.diag-step.active { display: block; }
+
+.diag-dots {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 1.5rem;
+}
+
+.diag-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: #DDD0BB;
+}
+
+.diag-dot.active { background: #C9A97A; }
+.diag-dot.done   { background: #9B6E3E; }
+
+.diag-dot-label {
+  font-size: 11px;
+  color: #B08A60;
+  letter-spacing: 0.1em;
+  margin-left: 4px;
+}
+
+.diag-q {
+  font-size: 18px;
+  font-weight: 600;
+  color: #3D2B1F;
+  line-height: 1.6;
+  margin-bottom: 4px;
+  font-family: 'Noto Serif JP', serif;
+}
+
+.diag-q-sub {
+  font-size: 14px;
+  color: #9B6E3E;
+  margin-bottom: 1.5rem;
+  letter-spacing: 0.05em;
+}
+
+.diag-btns {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 1.5rem;
+}
+
+.diag-btn {
+  background: #fff;
+  border: 1px solid #C9A97A;
+  border-radius: 10px;
+  padding: 16px 18px;
+  font-family: 'Noto Serif JP', serif;
+  font-size: 15px;
+  color: #3D2B1F;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.15s;
+  line-height: 1.6;
+  letter-spacing: 0.04em;
+}
+
+.diag-btn:hover { background: #F2EAD8; border-color: #9B6E3E; }
+.diag-btn:active { transform: scale(0.98); }
+
+.diag-btn-sub {
+  border-color: #DDD0BB;
+  color: #9B6E3E;
+  font-size: 14px;
+}
+
+.diag-btn-sub:hover { background: #F9F4EC; border-color: #C9A97A; }
+
+.diag-back {
+  background: none;
+  border: none;
+  font-family: 'Noto Serif JP', serif;
+  font-size: 13px;
+  color: #B08A60;
+  cursor: pointer;
+  padding: 4px 0;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 1.2rem;
+  letter-spacing: 0.05em;
+}
+
+.diag-back:hover { color: #9B6E3E; }
+
+.diag-result {
+  background: #fff;
+  border: 1px solid #C9A97A;
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.diag-result-label {
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  color: #B08A60;
+  margin-bottom: 8px;
+  font-family: 'Cormorant Garamond', serif;
+  text-transform: uppercase;
+}
+
+.diag-result-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 28px;
+  font-weight: 400;
+  color: #5C3520;
+  margin-bottom: 6px;
+}
+
+.diag-result-desc {
+  font-size: 14px;
+  color: #6B4E35;
+  line-height: 1.8;
+  margin-bottom: 1.2rem;
+  letter-spacing: 0.05em;
+}
+
+.diag-course-list { display: flex; flex-direction: column; gap: 8px; }
+
+.diag-course-item {
+  background: #F9F4EC;
+  border-radius: 8px;
+  padding: 13px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.diag-course-item.rec {
+  background: #EDE3D4;
+  border: 1px solid #C9A97A;
+}
+
+.diag-course-name {
+  font-size: 15px;
+  font-weight: 600;
+  color: #5C3520;
+  font-family: 'Noto Serif JP', serif;
+}
+
+.diag-course-time {
+  font-size: 12px;
+  color: #9B6E3E;
+  margin-top: 2px;
+  letter-spacing: 0.04em;
+}
+
+.diag-course-price {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px;
+  color: #7A4F2E;
+  white-space: nowrap;
+}
+
+.diag-badge {
+  display: inline-block;
+  background: #C9A97A;
+  color: #FDF8F0;
+  font-size: 10px;
+  padding: 1px 7px;
+  border-radius: 3px;
+  margin-left: 6px;
+  vertical-align: middle;
+  letter-spacing: 0.05em;
+}
+
+.diag-trial-box {
+  background: #F2EAD8;
+  border: 1px solid #C9A97A;
+  border-radius: 12px;
+  padding: 1.5rem;
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.diag-trial-name {
+  font-size: 20px;
+  font-weight: 600;
+  color: #5C3520;
+  margin-bottom: 8px;
+  font-family: 'Noto Serif JP', serif;
+}
+
+.diag-trial-detail {
+  font-size: 14px;
+  color: #7A5040;
+  line-height: 1.8;
+  margin-bottom: 10px;
+  letter-spacing: 0.04em;
+}
+
+.diag-trial-price {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 26px;
+  color: #7A4F2E;
+}
+
+.diag-cta-area {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 1.5rem;
+}
+
+.diag-cta-line {
+  display: inline-block;
+  background: #3D2B1F;
+  color: #F9F4EC;
+  font-family: 'Noto Serif JP', serif;
+  font-size: 15px;
+  padding: 16px 24px;
+  border-radius: 30px;
+  text-decoration: none;
+  letter-spacing: 0.08em;
+  text-align: center;
+  transition: background 0.15s;
+}
+
+.diag-cta-line:hover { background: #5C3520; }
+
+.diag-cta-detail {
+  display: inline-block;
+  background: transparent;
+  color: #9B6E3E;
+  font-family: 'Noto Serif JP', serif;
+  font-size: 14px;
+  padding: 12px 24px;
+  border-radius: 30px;
+  border: 1px solid #C9A97A;
+  text-align: center;
+  cursor: pointer;
+  letter-spacing: 0.08em;
+  transition: background 0.15s;
+}
+
+.diag-cta-detail:hover { background: #F2EAD8; }
+
+.diag-restart {
+  background: none;
+  border: 1px solid #C9A97A;
+  border-radius: 20px;
+  font-family: 'Noto Serif JP', serif;
+  font-size: 13px;
+  color: #9B6E3E;
+  cursor: pointer;
+  padding: 9px 22px;
+  margin-top: 0.8rem;
+  display: block;
+  width: fit-content;
+  margin-left: auto;
+  margin-right: auto;
+  letter-spacing: 0.05em;
+}
+
+.diag-restart:hover { background: #F2EAD8; }
+
+/* ══════════════════════════════
+   PAGES (hidden until chosen)
+══════════════════════════════ */
+.page {
+  min-height: 100vh;
+  display: none;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.page.active {
+  display: block;
+}
+
+.page.visible {
+  opacity: 1;
+}
+
+/* back button */
+.back-btn {
+  position: fixed;
+  top: 24px;
+  left: 24px;
+  z-index: 50;
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 13px;
+  letter-spacing: 0.2em;
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: opacity 0.25s;
+  display: none;
+}
+
+.back-btn.visible { display: flex; }
+
+.back-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* ══════════════════════════════
+   PERFORMER PAGE
+══════════════════════════════ */
+#page-pro {
+  background: #0F0D0B;
+  color: #EDE8DF;
+}
+
+.pro-hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 100px 24px 80px;
+  overflow: hidden;
+}
+
+.pro-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 70% 50% at 50% 65%, rgba(201,169,110,0.07) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.pro-eyebrow {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 13px;
+  letter-spacing: 0.3em;
+  color: var(--gold);
+  margin-bottom: 32px;
+  text-transform: uppercase;
+  animation: fadeUp 0.8s both;
+}
+
+.pro-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(40px, 7vw, 88px);
+  font-weight: 300;
+  text-align: center;
+  line-height: 1.1;
+  letter-spacing: 0.08em;
+  animation: fadeUp 0.8s 0.1s both;
+}
+
+.pro-title em {
+  display: block;
+  color: var(--gold);
+  font-size: 0.5em;
+  letter-spacing: 0.3em;
+  font-style: italic;
+  margin-top: 16px;
+}
+
+.pro-catch {
+  max-width: 500px;
+  text-align: center;
+  font-size: 16px;
+  color: #B0A898;
+  margin-top: 40px;
+  letter-spacing: 0.08em;
+  line-height: 2.1;
+  animation: fadeUp 0.8s 0.2s both;
+}
+
+.pro-catch strong {
+  color: var(--gold-light);
+  font-weight: 600;
+}
+
+.pro-rule {
+  width: 1px;
+  height: 80px;
+  background: linear-gradient(to bottom, transparent, var(--gold), transparent);
+  margin: 56px auto 0;
+  animation: fadeUp 0.8s 0.35s both;
+}
+
+/* PRO SECTIONS */
+.pro-section {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 72px 24px;
+}
+
+.pro-section-label {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 13px;
+  letter-spacing: 0.35em;
+  color: var(--gold);
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 48px;
+}
+
+.pro-section-label::before {
+  content: '';
+  display: block;
+  width: 28px;
+  height: 1px;
+  background: var(--gold);
+  flex-shrink: 0;
+}
+
+/* voice states */
+.voice-states {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  margin-bottom: 64px;
+}
+
+.voice-state {
+  background: #181410;
+  border: 1px solid rgba(201,169,110,0.15);
+  padding: 28px 22px;
+}
+
+.vs-icon {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 28px;
+  color: var(--gold-dim);
+  margin-bottom: 12px;
+  font-style: italic;
+}
+
+.vs-title {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: #EDE8DF;
+  margin-bottom: 10px;
+}
+
+.vs-desc {
+  font-size: 14px;
+  color: #8A8070;
+  letter-spacing: 0.05em;
+  line-height: 1.9;
+}
+
+/* PRO CARDS */
+.pro-cards { display: flex; flex-direction: column; gap: 2px; }
+
+.pro-card {
+  position: relative;
+  background: #181410;
+  border: 1px solid rgba(201,169,110,0.15);
+  padding: 36px 36px 32px;
+  overflow: hidden;
+  transition: background 0.3s, border-color 0.3s;
+}
+
+.pro-card::after {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 2px;
+  background: var(--gold);
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pro-card:hover {
+  background: #1D1A14;
+  border-color: rgba(201,169,110,0.35);
+}
+
+.pro-card:hover::after { transform: scaleY(1); }
+.pro-card.featured { background: #1D1A14; border-color: rgba(201,169,110,0.3); }
+.pro-card.featured::after { transform: scaleY(1); }
+
+.pro-card-badge {
+  display: inline-block;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  color: #0F0D0B;
+  background: var(--gold);
+  padding: 3px 12px;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+}
+
+.pro-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+  margin-bottom: 16px;
+}
+
+.pro-card-name {
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: #EDE8DF;
+}
+
+.pro-card-en {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 14px;
+  color: var(--gold-dim);
+  letter-spacing: 0.1em;
+  margin-top: 4px;
+}
+
+.pro-card-price-block { text-align: right; flex-shrink: 0; }
+
+.pro-card-time {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 13px;
+  letter-spacing: 0.2em;
+  color: #8A8070;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.pro-card-price {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 30px;
+  font-weight: 300;
+  color: var(--gold-light);
+  line-height: 1;
+  letter-spacing: 0.03em;
+}
+
+.pro-card-price small {
+  font-size: 14px;
+  color: var(--gold-dim);
+}
+
+.pro-card hr {
+  border: none;
+  border-top: 1px solid rgba(201,169,110,0.12);
+  margin: 16px 0;
+}
+
+.pro-card-copy {
+  font-size: 15px;
+  color: #9A9080;
+  letter-spacing: 0.06em;
+  line-height: 2;
+}
+
+.pro-card-copy strong { color: var(--gold-light); font-weight: 600; }
+
+.pro-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.pro-tag {
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  color: var(--gold-dim);
+  border: 1px solid rgba(201,169,110,0.2);
+  padding: 4px 12px;
+}
+
+/* TESTIMONY */
+.pro-quote {
+  border-left: 1px solid var(--gold-dim);
+  padding: 8px 0 8px 28px;
+  margin: 48px 0 0;
+}
+
+.pro-quote p {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 20px;
+  color: #B0A898;
+  letter-spacing: 0.08em;
+  line-height: 1.9;
+}
+
+.pro-quote cite {
+  display: block;
+  font-style: normal;
+  font-size: 13px;
+  letter-spacing: 0.2em;
+  color: var(--gold-dim);
+  margin-top: 12px;
+}
+
+/* CTA PRO */
+.pro-cta {
+  background: #181410;
+  border: 1px solid rgba(201,169,110,0.3);
+  padding: 64px 48px;
+  text-align: center;
+  max-width: 820px;
+  margin: 0 auto 80px;
+}
+
+.pro-cta-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(26px, 4vw, 44px);
+  font-weight: 300;
+  color: #EDE8DF;
+  letter-spacing: 0.1em;
+  line-height: 1.4;
+  margin-bottom: 16px;
+}
+
+.pro-cta-sub {
+  font-size: 15px;
+  color: rgba(237,232,223,0.75);
+  letter-spacing: 0.1em;
+  margin-bottom: 36px;
+  line-height: 2;
+}
+
+.pro-cta-btn {
+  display: inline-block;
+  font-family: 'Noto Serif JP', serif;
+  font-size: 14px;
+  letter-spacing: 0.28em;
+  color: #0F0D0B;
+  background: var(--gold);
+  border: none;
+  padding: 16px 48px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.25s;
+}
+
+.pro-cta-btn:hover { background: var(--gold-light); }
+
+/* ══════════════════════════════
+   GENERAL PAGE
+══════════════════════════════ */
+#page-gen {
+  background: #F7F3EC;
+  color: #2A2520;
+}
+
+.gen-hero {
+  position: relative;
+  min-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 100px 24px 80px;
+  background: #F7F3EC;
+  overflow: hidden;
+}
+
+.gen-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 70% 50% at 50% 60%, rgba(45,74,62,0.05) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.gen-eyebrow {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 13px;
+  letter-spacing: 0.3em;
+  color: #8A9E88;
+  margin-bottom: 28px;
+  text-transform: uppercase;
+  animation: fadeUp 0.8s both;
+}
+
+.gen-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(40px, 7vw, 84px);
+  font-weight: 300;
+  text-align: center;
+  line-height: 1.1;
+  letter-spacing: 0.08em;
+  color: #2A2520;
+  animation: fadeUp 0.8s 0.1s both;
+}
+
+.gen-title em {
+  display: block;
+  color: #4A7060;
+  font-size: 0.5em;
+  letter-spacing: 0.3em;
+  font-style: italic;
+  margin-top: 14px;
+}
+
+.gen-catch {
+  max-width: 500px;
+  text-align: center;
+  font-size: 15px;
+  color: #6A6055;
+  margin-top: 36px;
+  letter-spacing: 0.08em;
+  line-height: 2.1;
+  animation: fadeUp 0.8s 0.2s both;
+}
+
+.gen-catch strong {
+  color: #2D4A3E;
+  font-weight: 400;
+}
+
+.gen-rule {
+  width: 1px;
+  height: 64px;
+  background: linear-gradient(to bottom, transparent, #6A9080, transparent);
+  margin: 48px auto 0;
+  animation: fadeUp 0.8s 0.3s both;
+}
+
+/* GEN SECTIONS */
+.gen-section {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 64px 24px;
+}
+
+.gen-section-label {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 13px;
+  letter-spacing: 0.35em;
+  color: #4A7060;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 40px;
+}
+
+.gen-section-label::before {
+  content: '';
+  display: block;
+  width: 28px;
+  height: 1px;
+  background: #4A7060;
+  flex-shrink: 0;
+}
+
+/* REASSURE */
+.gen-reassure {
+  background: #EDE8DC;
+  border-left: 2px solid #4A7060;
+  padding: 24px 28px;
+  margin-bottom: 48px;
+}
+
+.gen-reassure p {
+  font-size: 15px;
+  color: #3A3530;
+  letter-spacing: 0.07em;
+  line-height: 2;
+}
+
+.gen-reassure strong { color: #2D4A3E; font-weight: 600; }
+
+/* GEN CARDS */
+.gen-cards { display: flex; flex-direction: column; gap: 2px; }
+
+.gen-card {
+  position: relative;
+  background: #FFFFFF;
+  border: 1px solid rgba(45,74,62,0.12);
+  padding: 36px 36px 32px;
+  overflow: hidden;
+  transition: background 0.3s, border-color 0.3s;
+}
+
+.gen-card::after {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 2px;
+  background: #4A7060;
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gen-card:hover {
+  background: #FDFAF4;
+  border-color: rgba(45,74,62,0.25);
+}
+
+.gen-card:hover::after { transform: scaleY(1); }
+.gen-card.featured { background: #FDFAF4; border-color: rgba(45,74,62,0.22); }
+.gen-card.featured::after { transform: scaleY(1); }
+
+.gen-card-badge {
+  display: inline-block;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  color: #fff;
+  background: #2D4A3E;
+  padding: 3px 12px;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+}
+
+.gen-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+  margin-bottom: 16px;
+}
+
+.gen-card-name {
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: #2A2520;
+}
+
+.gen-card-en {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 14px;
+  color: #8A9E88;
+  letter-spacing: 0.1em;
+  margin-top: 4px;
+}
+
+.gen-card-price-block { text-align: right; flex-shrink: 0; }
+
+.gen-card-time {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 13px;
+  letter-spacing: 0.2em;
+  color: #8A9080;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.gen-card-price {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 30px;
+  font-weight: 300;
+  color: #2D4A3E;
+  line-height: 1;
+  letter-spacing: 0.03em;
+}
+
+.gen-card-price small {
+  font-size: 14px;
+  color: #8A9E88;
+}
+
+.gen-card hr {
+  border: none;
+  border-top: 1px solid rgba(45,74,62,0.1);
+  margin: 16px 0;
+}
+
+.gen-card-copy {
+  font-size: 15px;
+  color: #3A3530;
+  letter-spacing: 0.06em;
+  line-height: 2;
+}
+
+.gen-card-copy strong { color: #2D4A3E; font-weight: 600; }
+
+.gen-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.gen-tag {
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  color: #4A7060;
+  border: 1px solid rgba(45,74,62,0.22);
+  padding: 4px 12px;
+}
+
+/* VALUE PROPS */
+.gen-values {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  margin-bottom: 16px;
+}
+
+.gen-value {
+  background: #FFFFFF;
+  border: 1px solid rgba(45,74,62,0.1);
+  padding: 28px 20px;
+  text-align: center;
+}
+
+.gv-icon {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 26px;
+  color: #4A7060;
+  margin-bottom: 10px;
+  font-style: italic;
+}
+
+.gv-title {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: #2A2520;
+  margin-bottom: 8px;
+}
+
+.gv-desc {
+  font-size: 13px;
+  color: #5A5448;
+  letter-spacing: 0.05em;
+  line-height: 1.9;
+}
+
+/* CTA GEN */
+.gen-cta {
+  background: #2D4A3E;
+  padding: 64px 48px;
+  text-align: center;
+  max-width: 820px;
+  margin: 0 auto 80px;
+}
+
+.gen-cta-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(26px, 4vw, 42px);
+  font-weight: 300;
+  color: #E8F0EB;
+  letter-spacing: 0.1em;
+  line-height: 1.4;
+  margin-bottom: 16px;
+}
+
+.gen-cta-sub {
+  font-size: 15px;
+  color: rgba(232,240,235,0.8);
+  letter-spacing: 0.1em;
+  margin-bottom: 36px;
+  line-height: 2;
+}
+
+.gen-cta-btn {
+  display: inline-block;
+  font-family: 'Noto Serif JP', serif;
+  font-size: 14px;
+  letter-spacing: 0.28em;
+  color: #2D4A3E;
+  background: #E8F0EB;
+  border: none;
+  padding: 16px 48px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.25s;
+}
+
+.gen-cta-btn:hover { background: #fff; }
+
+/* ══════════════════════════════
+   SHARED TRAVEL TABLE
+══════════════════════════════ */
+.travel-wrap {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 0 24px 80px;
+}
+
+.travel-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.travel-table th {
+  font-size: 13px;
+  letter-spacing: 0.2em;
+  text-align: left;
+  padding: 8px 0 14px;
+  font-weight: 400;
+}
+
+.travel-table td {
+  font-size: 15px;
+  padding: 16px 0;
+  letter-spacing: 0.06em;
+}
+
+.travel-table td:last-child {
+  text-align: right;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px;
+}
+
+/* PRO travel */
+.pro-travel .travel-table th {
+  color: var(--gold);
+  border-bottom: 1px solid rgba(201,169,110,0.2);
+}
+
+.pro-travel .travel-table td {
+  color: #A09080;
+  border-bottom: 1px solid rgba(201,169,110,0.1);
+}
+
+.pro-travel .travel-table td:last-child { color: var(--gold-light); }
+
+/* GEN travel */
+.gen-travel .travel-table th {
+  color: #4A7060;
+  border-bottom: 1px solid rgba(45,74,62,0.2);
+}
+
+.gen-travel .travel-table td {
+  color: #3A3530;
+  border-bottom: 1px solid rgba(45,74,62,0.1);
+}
+
+.gen-travel .travel-table td:last-child { color: #2D4A3E; }
+
+/* FOOTER */
+footer {
+  padding: 40px 24px;
+  text-align: center;
+}
+
+.pro-footer { border-top: 1px solid rgba(201,169,110,0.15); }
+.gen-footer { border-top: 1px solid rgba(45,74,62,0.15); }
+
+.pro-footer p {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 13px;
+  letter-spacing: 0.2em;
+  color: var(--gold-dim);
+}
+
+.gen-footer p {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 13px;
+  letter-spacing: 0.2em;
+  color: #8A9E88;
+}
+
+/* BACK BUTTON */
+#back-pro {
+  color: var(--gold);
+}
+
+#back-gen {
+  color: #4A7060;
+}
+
+/* ══════════════════════════════
+   ANIMATION
+══════════════════════════════ */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* ══════════════════════════════
+   RESPONSIVE
+══════════════════════════════ */
+@media (max-width: 640px) {
+  /* ゲート */
+  .gate-panels { flex-direction: column; }
+  .gate-divider { display: none; }
+  .gate-panel:hover { flex: 1; }
+  .gate-panels:has(.gate-panel:hover) .gate-panel:not(:hover) { flex: 1; }
+  .gate-panel-inner { padding: 0 20px; }
+  .gate-logo-title { font-size: 18px; }
+
+  /* ヒーロー */
+  .pro-hero, .gen-hero { padding: 80px 20px 60px; min-height: auto; }
+  .pro-catch, .gen-catch { font-size: 14px; }
+
+  /* セクション */
+  .pro-section, .gen-section { padding: 48px 16px; }
+
+  /* 症状カード */
+  .voice-states { grid-template-columns: 1fr; }
+  .gen-values { grid-template-columns: 1fr; }
+
+  /* コースカード */
+  .pro-card, .gen-card { padding: 22px 16px; }
+  .pro-card-top, .gen-card-top { flex-direction: column; gap: 8px; }
+  .pro-card-price-block, .gen-card-price-block { text-align: left; }
+  .pro-card-name, .gen-card-name { font-size: 18px; }
+  .pro-card-price, .gen-card-price { font-size: 24px; }
+  .pro-card-copy, .gen-card-copy { font-size: 14px; }
+
+  /* 法人カード */
+  .pro-section [style*="justify-content:space-between"] { flex-direction: column; gap: 10px; }
+
+  /* CTA */
+  .pro-cta, .gen-cta { padding: 36px 20px; }
+  .pro-cta-title, .gen-cta-title { font-size: 24px; }
+
+  /* Instagram block */
+  .pro-section [style*="display:flex; align-items:center; justify-content:space-between"] {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  /* 差別化グリッド */
+  .gen-section [style*="grid-template-columns:1fr 1fr"] { grid-template-columns: 1fr !important; }
+
+  /* 部位カードグリッド */
+  .gen-section [style*="minmax(340px"] { grid-template-columns: 1fr !important; }
+}
 </style>
+</head>
+<body>
 
-<div class="vc-wrap">
-  <div class="vc-header">
-    <div class="vc-logo-text">ヒムタカ Mobile ACP</div>
-    <div class="vc-logo-sub">出張専門 · Voice Care Acupuncture</div>
-    <div class="vc-title">声のケア鍼灸・手技療法</div>
-    <div class="vc-subtitle">施術メニュー &amp; 料金表</div>
-  </div>
+<!-- ─── GATE：コース診断 ─── -->
+<div id="gate">
+  <div class="diag-wrap">
 
-  <div class="vc-section">
-    <div class="vc-section-title">施術コース</div>
-    <div class="vc-tier-intro">
-      パフォーマー・ビジネス・教育職・一般の方まで、どなたでもご利用いただけます。<br>
-      お悩みの部位や施術の深さに合わせて、3つのコースからお選びください。
+    <div class="diag-header">
+      <div class="diag-logo">ヒムタカ Mobile ACP</div>
+      <div class="diag-logo-sub">Voice Care Acupuncture · 出張専門</div>
+      <div class="diag-page-title">コース診断</div>
     </div>
-    <table class="vc-table">
-      <thead>
-        <tr>
-          <th style="width:30%">コース</th>
-          <th>内容</th>
-          <th style="width:10%">時間</th>
-          <th style="width:14%">料金</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td class="name">ディープケア</td>
-          <td class="desc">鍼灸に加えてストレッチ・手技療法を組み合わせた、最も深いアプローチ。本番前の仕上げや、根本からのケアに。</td>
-          <td class="time">約90分</td>
-          <td class="price">¥15,000</td>
-        </tr>
-        <tr>
-          <td class="name">ベーシックケア</td>
-          <td class="desc">鍼灸を中心に全身を整えます。声・体のバランスを調整し、疲労回復・コンディション維持に対応。</td>
-          <td class="time">約60分</td>
-          <td class="price">¥11,000</td>
-        </tr>
-        <tr>
-          <td class="name">ピンポイントケア</td>
-          <td class="desc">気になる部位に絞って集中ケア。声枯れ・首こり・肩など、お悩みの箇所に直接アプローチ。部位数に応じて料金が変わります。</td>
-          <td class="time">約45分</td>
-          <td class="price" style="font-size:13px;">¥5,500〜¥8,800</td>
-        </tr>
-        <tr>
-          <td class="name">
-            トライアルコース<span class="badge-featured">初回おすすめ</span>
-          </td>
-          <td class="desc">カウンセリング＋声のケア体験。お悩みをしっかりお聞きし、あなたに合ったケアをご提案します。</td>
-          <td class="time">約90分</td>
-          <td class="price">¥8,800</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
 
-  <div class="vc-section">
-    <div class="vc-section-title">法人・現場出張メニュー</div>
-    <table class="vc-table">
-      <thead>
-        <tr>
-          <th style="width:30%">メニュー</th>
-          <th>内容</th>
-          <th style="width:10%">時間</th>
-          <th style="width:12%">料金</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td class="name">劇場・ライブ帯同プラン</td>
-          <td class="desc">公演期間中の定期ケア（現場待機込み）</td>
-          <td class="time consult">要相談</td>
-          <td class="price" style="font-size:12px;">¥30,000〜/日</td>
-        </tr>
-        <tr>
-          <td class="name">スタジオ出張ケア</td>
-          <td class="desc">収録・レコーディング現場への出張</td>
-          <td class="time">約60〜90分</td>
-          <td class="price" style="font-size:12px;">¥15,000〜</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-
-  <div class="vc-section">
-    <div class="vc-section-title">オプション</div>
-    <div class="vc-opt-card">
-      <div class="vc-opt-name">出張交通費</div>
-      <div class="vc-opt-desc">施術場所（自宅・スタジオ・劇場・ホテル・オフィス）への交通費は別途実費をいただきます。</div>
-      <div class="vc-opt-price">¥1,000〜3,000</div>
+    <!-- STEP 1 -->
+    <div class="diag-step active" id="d-step1">
+      <div class="diag-dots">
+        <div class="diag-dot active"></div>
+        <div class="diag-dot"></div>
+        <div class="diag-dot"></div>
+        <span class="diag-dot-label">STEP 1 / 2</span>
+      </div>
+      <div class="diag-q">ご職業を教えてください</div>
+      <div class="diag-q-sub">一番近いものを選んでください</div>
+      <div class="diag-btns">
+        <button class="diag-btn" onclick="dGoStep2('performer')">🎤 パフォーマー（歌手・声優・俳優など）</button>
+        <button class="diag-btn" onclick="dGoStep2('speaker')">💼 話す仕事の方（講師・アナウンサーなど）</button>
+        <button class="diag-btn" onclick="dGoStep2('general')">🙏 その他・一般の方</button>
+      </div>
     </div>
-  </div>
 
-  <div class="vc-other">
-    <div class="vc-other-title">声以外のお悩みについて</div>
-    <div class="vc-other-body">
-      腰痛・肩こり・頭痛・自律神経の乱れ・疲労感など、声以外の不調にも幅広く対応しております。<br>
-      鍼灸・手技療法を通じて、体全体のバランスを整えることで、パフォーマンス向上とQOL改善をサポートします。<br>
-      お気軽にご相談ください。
+    <!-- STEP 2A パフォーマー -->
+    <div class="diag-step" id="d-step2-performer">
+      <button class="diag-back" onclick="dGoBack('d-step1')">← もどる</button>
+      <div class="diag-dots">
+        <div class="diag-dot done"></div>
+        <div class="diag-dot active"></div>
+        <div class="diag-dot"></div>
+        <span class="diag-dot-label">STEP 2 / 2</span>
+      </div>
+      <div class="diag-q">今の状態を教えてください</div>
+      <div class="diag-q-sub">一番近いものを選んでみてください</div>
+      <div class="diag-btns">
+        <button class="diag-btn" onclick="dShowResult('basic','pro')">本番前に声と体を整えたい</button>
+        <button class="diag-btn" onclick="dShowResult('pinpoint','pro')">声・喉の調子や違和感が気になる</button>
+        <button class="diag-btn" onclick="dShowResult('deep','pro')">公演・収録後にしっかり回復したい</button>
+        <button class="diag-btn diag-btn-sub" onclick="dShowTrial('pro')">はじめてで迷い中</button>
+      </div>
     </div>
-  </div>
 
-  <div class="vc-note">
-    <p><strong>トライアルコース</strong>からのご利用をおすすめしています。カウンセリングで声のお悩みをしっかりお聞きします。</p>
+    <!-- STEP 2B 話す仕事 -->
+    <div class="diag-step" id="d-step2-speaker">
+      <button class="diag-back" onclick="dGoBack('d-step1')">← もどる</button>
+      <div class="diag-dots">
+        <div class="diag-dot done"></div>
+        <div class="diag-dot active"></div>
+        <div class="diag-dot"></div>
+        <span class="diag-dot-label">STEP 2 / 2</span>
+      </div>
+      <div class="diag-q">今の状態を教えてください</div>
+      <div class="diag-q-sub">一番近いものを選んでみてください</div>
+      <div class="diag-btns">
+        <button class="diag-btn" onclick="dShowResult('basic','pro')">話す仕事の前に声と体を整えたい</button>
+        <button class="diag-btn" onclick="dShowResult('pinpoint','pro')">声や喉の違和感・疲れが気になる</button>
+        <button class="diag-btn" onclick="dShowResult('deep','pro')">仕事後の疲れをしっかりリセットしたい</button>
+        <button class="diag-btn diag-btn-sub" onclick="dShowTrial('pro')">はじめてで迷い中</button>
+      </div>
+    </div>
+
+    <!-- STEP 2C 一般 -->
+    <div class="diag-step" id="d-step2-general">
+      <button class="diag-back" onclick="dGoBack('d-step1')">← もどる</button>
+      <div class="diag-dots">
+        <div class="diag-dot done"></div>
+        <div class="diag-dot active"></div>
+        <div class="diag-dot"></div>
+        <span class="diag-dot-label">STEP 2 / 2</span>
+      </div>
+      <div class="diag-q">どんな状態が気になりますか？</div>
+      <div class="diag-q-sub">一番近いものを選んでみてください</div>
+      <div class="diag-btns">
+        <button class="diag-btn" onclick="dShowResult('pinpoint','gen')">体のこりや痛みをほぐしたい</button>
+        <button class="diag-btn" onclick="dShowResult('basic','gen')">慢性的な疲れ・だるさが気になる</button>
+        <button class="diag-btn" onclick="dShowResult('deep','gen')">日頃の疲れをまるごとケアしたい</button>
+        <button class="diag-btn diag-btn-sub" onclick="dShowTrial('gen')">はじめてで迷い中</button>
+      </div>
+    </div>
+
+    <!-- RESULT: ベーシックケア -->
+    <div class="diag-step" id="d-result-basic">
+      <button class="diag-back" onclick="dGoBack(dLastStep)">← もどる</button>
+      <div class="diag-dots">
+        <div class="diag-dot done"></div><div class="diag-dot done"></div><div class="diag-dot active"></div>
+        <span class="diag-dot-label">おすすめコース</span>
+      </div>
+      <div class="diag-result">
+        <div class="diag-result-label">あなたへのおすすめ</div>
+        <div class="diag-result-title">ベーシックケア</div>
+        <div class="diag-result-desc">鍼灸で全身のバランスを整えます。声・体をリセットし、コンディションを回復。</div>
+        <div class="diag-course-list">
+          <div class="diag-course-item"><div><div class="diag-course-name">ディープケア</div><div class="diag-course-time">90分 / 鍼灸＋ストレッチ＋手技</div></div><div class="diag-course-price">¥15,000</div></div>
+          <div class="diag-course-item rec"><div><div class="diag-course-name">ベーシックケア <span class="diag-badge">おすすめ</span></div><div class="diag-course-time">60分 / 鍼灸での全身ケア</div></div><div class="diag-course-price">¥11,000</div></div>
+          <div class="diag-course-item"><div><div class="diag-course-name">ピンポイントケア</div><div class="diag-course-time">45分 / 局所集中ケア</div></div><div class="diag-course-price">¥5,500〜</div></div>
+        </div>
+      </div>
+      <div class="diag-cta-area">
+        <a href="https://lin.ee/868gqqno" class="diag-cta-line">ご予約・ご相談はこちら</a>
+        <button class="diag-cta-detail" id="detail-basic" onclick="dGoPage()">メニューを詳しく見る →</button>
+      </div>
+      <div style="text-align:center;"><button class="diag-restart" onclick="dRestart()">最初からやり直す</button></div>
+    </div>
+
+    <!-- RESULT: ピンポイントケア -->
+    <div class="diag-step" id="d-result-pinpoint">
+      <button class="diag-back" onclick="dGoBack(dLastStep)">← もどる</button>
+      <div class="diag-dots">
+        <div class="diag-dot done"></div><div class="diag-dot done"></div><div class="diag-dot active"></div>
+        <span class="diag-dot-label">おすすめコース</span>
+      </div>
+      <div class="diag-result">
+        <div class="diag-result-label">あなたへのおすすめ</div>
+        <div class="diag-result-title">ピンポイントケア</div>
+        <div class="diag-result-desc">気になる部位に絞って集中ケア。喉・首・肩など、お悩みの箇所に直接アプローチします。</div>
+        <div class="diag-course-list">
+          <div class="diag-course-item"><div><div class="diag-course-name">ディープケア</div><div class="diag-course-time">90分 / 鍼灸＋ストレッチ＋手技</div></div><div class="diag-course-price">¥15,000</div></div>
+          <div class="diag-course-item"><div><div class="diag-course-name">ベーシックケア</div><div class="diag-course-time">60分 / 鍼灸での全身ケア</div></div><div class="diag-course-price">¥11,000</div></div>
+          <div class="diag-course-item rec"><div><div class="diag-course-name">ピンポイントケア <span class="diag-badge">おすすめ</span></div><div class="diag-course-time">45分 / 局所集中ケア</div></div><div class="diag-course-price">¥5,500〜</div></div>
+        </div>
+      </div>
+      <div class="diag-cta-area">
+        <a href="https://lin.ee/868gqqno" class="diag-cta-line">ご予約・ご相談はこちら</a>
+        <button class="diag-cta-detail" id="detail-pinpoint" onclick="dGoPage()">メニューを詳しく見る →</button>
+      </div>
+      <div style="text-align:center;"><button class="diag-restart" onclick="dRestart()">最初からやり直す</button></div>
+    </div>
+
+    <!-- RESULT: ディープケア -->
+    <div class="diag-step" id="d-result-deep">
+      <button class="diag-back" onclick="dGoBack(dLastStep)">← もどる</button>
+      <div class="diag-dots">
+        <div class="diag-dot done"></div><div class="diag-dot done"></div><div class="diag-dot active"></div>
+        <span class="diag-dot-label">おすすめコース</span>
+      </div>
+      <div class="diag-result">
+        <div class="diag-result-label">あなたへのおすすめ</div>
+        <div class="diag-result-title">ディープケア</div>
+        <div class="diag-result-desc">鍼灸＋ストレッチ＋手技で全身に深くアプローチ。根本からしっかり回復させます。</div>
+        <div class="diag-course-list">
+          <div class="diag-course-item rec"><div><div class="diag-course-name">ディープケア <span class="diag-badge">おすすめ</span></div><div class="diag-course-time">90分 / 鍼灸＋ストレッチ＋手技</div></div><div class="diag-course-price">¥15,000</div></div>
+          <div class="diag-course-item"><div><div class="diag-course-name">ベーシックケア</div><div class="diag-course-time">60分 / 鍼灸での全身ケア</div></div><div class="diag-course-price">¥11,000</div></div>
+          <div class="diag-course-item"><div><div class="diag-course-name">ピンポイントケア</div><div class="diag-course-time">45分 / 局所集中ケア</div></div><div class="diag-course-price">¥5,500〜</div></div>
+        </div>
+      </div>
+      <div class="diag-cta-area">
+        <a href="https://lin.ee/868gqqno" class="diag-cta-line">ご予約・ご相談はこちら</a>
+        <button class="diag-cta-detail" id="detail-deep" onclick="dGoPage()">メニューを詳しく見る →</button>
+      </div>
+      <div style="text-align:center;"><button class="diag-restart" onclick="dRestart()">最初からやり直す</button></div>
+    </div>
+
+    <!-- RESULT: トライアル -->
+    <div class="diag-step" id="d-result-trial">
+      <button class="diag-back" onclick="dGoBack(dLastStep)">← もどる</button>
+      <div class="diag-dots">
+        <div class="diag-dot done"></div><div class="diag-dot done"></div><div class="diag-dot active"></div>
+        <span class="diag-dot-label">おすすめコース</span>
+      </div>
+      <div class="diag-trial-box">
+        <div class="diag-trial-name">トライアルコース</div>
+        <div class="diag-trial-detail">カウンセリング＋声のケア体験<br>どんなお悩みでも、まずお話を聞かせてください。<br>あなたに合ったケアをご提案します。</div>
+        <div class="diag-trial-price">¥8,800 / 90分</div>
+      </div>
+      <div class="diag-cta-area">
+        <a href="https://lin.ee/868gqqno" class="diag-cta-line">ご予約・ご相談はこちら</a>
+        <button class="diag-cta-detail" id="detail-trial" onclick="dGoPage()">メニューを詳しく見る →</button>
+      </div>
+      <div style="text-align:center;"><button class="diag-restart" onclick="dRestart()">最初からやり直す</button></div>
+    </div>
+
   </div>
 </div>
+
+<!-- ─── BACK BUTTONS ─── -->
+<button class="back-btn" id="back-pro" onclick="goBack()">
+  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2">
+    <path d="M10 3L5 8l5 5"/>
+  </svg>
+  もどる
+</button>
+
+<button class="back-btn" id="back-gen" onclick="goBack()">
+  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2">
+    <path d="M10 3L5 8l5 5"/>
+  </svg>
+  もどる
+</button>
+
+<!-- ════════════════════════════════════════
+     PERFORMER PAGE
+════════════════════════════════════════ -->
+<div id="page-pro" class="page">
+
+  <section class="pro-hero">
+    <p class="pro-eyebrow">For Performers · 声のプロフェッショナルへ</p>
+    <h1 class="pro-title">
+      声は、<br>あなたの全て。
+      <em>Voice Care Acupuncture</em>
+    </h1>
+    <p class="pro-catch">
+      「別に調子が悪いわけじゃない」——<br>
+      でも施術後に、<strong>「こんな声が出るの？」と驚く人がいます。</strong><br>
+      それが、積み重なった疲労が抜けた瞬間。<br>
+      あなたの「普通」は、すでにマイナスかもしれない。
+    </p>
+    <div class="pro-rule"></div>
+  </section>
+
+  <!-- 声の状態 -->
+  <div class="pro-section">
+    <div class="pro-section-label">こんな状態、心当たりはありませんか</div>
+    <div class="voice-states">
+      <div class="voice-state">
+        <div class="vs-icon">01</div>
+        <div class="vs-title">声が重い、張りがない、抜けない</div>
+        <div class="vs-desc">公演続き・収録ラッシュの後、「出てはいるけど何か違う」という感覚。疲労が声に出ている状態。</div>
+      </div>
+      <div class="voice-state">
+        <div class="vs-icon">02</div>
+        <div class="vs-title">本番前に限って声が出にくい</div>
+        <div class="vs-desc">リハは問題ないのに、本番前になると喉が締まる。緊張やプレッシャーが体に出ているサイン。</div>
+      </div>
+      <div class="voice-state">
+        <div class="vs-icon">03</div>
+        <div class="vs-title">以前より回復が遅くなった</div>
+        <div class="vs-desc">昔は一晩寝れば戻ったのに。疲れが抜けにくくなってきた——慢性的な蓄積が起きています。</div>
+      </div>
+    </div>
+    <div style="background: rgba(201,169,110,0.06); border-left: 1px solid rgba(201,169,110,0.3); padding: 20px 24px; margin-bottom: 56px;">
+      <p style="font-size: 15px; color: #B0A898; letter-spacing: 0.08em; line-height: 2;">
+        アーティストに施術していて思うこと——<br>
+        「調子が悪いわけじゃない」と感じていた方ほど、施術後に大きく変化します。<br>
+        <span style="color: var(--gold-light);">本人の「普通」が、すでにマイナスになっていることが多い。</span><br>
+        まず、その蓄積を取り除くことが、パフォーマンスを上げる第一歩です。
+      </p>
+    </div>
+
+    <div class="pro-section-label">施術コース</div>
+    <div class="pro-cards">
+
+      <div class="pro-card featured">
+        <div class="pro-card-badge">本番前に特に推奨</div>
+        <div class="pro-card-top">
+          <div>
+            <div class="pro-card-name">ディープケア</div>
+            <div class="pro-card-en">Deep Care</div>
+          </div>
+          <div class="pro-card-price-block">
+            <div class="pro-card-time">Approx. 90 min</div>
+            <div class="pro-card-price">¥15,000</div>
+          </div>
+        </div>
+        <hr>
+        <p class="pro-card-copy">
+          鍼灸＋ストレッチ＋手技療法を組み合わせた<strong>最深アプローチ</strong>。<br>
+          本番前日・当日の仕上げに。ツアーやシーズン中の根本ケアに。<br>
+          声帯周囲・頸・後頭部・呼吸、<strong>声に関わる全てにアプローチ</strong>します。
+        </p>
+        <div class="pro-tags">
+          <span class="pro-tag">本番前日・当日</span>
+          <span class="pro-tag">声帯周囲ケア</span>
+          <span class="pro-tag">後頭下筋群</span>
+          <span class="pro-tag">根本アプローチ</span>
+        </div>
+      </div>
+
+      <div class="pro-card">
+        <div class="pro-card-top">
+          <div>
+            <div class="pro-card-name">ベーシックケア</div>
+            <div class="pro-card-en">Basic Care</div>
+          </div>
+          <div class="pro-card-price-block">
+            <div class="pro-card-time">Approx. 60 min</div>
+            <div class="pro-card-price">¥11,000</div>
+          </div>
+        </div>
+        <hr>
+        <p class="pro-card-copy">
+          鍼灸を中心に声・体のバランスを整えます。<br>
+          <strong>定期メンテナンス</strong>として公演シーズン中に定期的にご利用いただく方が多いコース。<br>
+          疲労回復・コンディション維持に。
+        </p>
+        <div class="pro-tags">
+          <span class="pro-tag">定期メンテナンス</span>
+          <span class="pro-tag">コンディション管理</span>
+          <span class="pro-tag">疲労回復</span>
+        </div>
+      </div>
+
+      <div class="pro-card">
+        <div class="pro-card-top">
+          <div>
+            <div class="pro-card-name">ピンポイントケア</div>
+            <div class="pro-card-en">Pinpoint Care</div>
+          </div>
+          <div class="pro-card-price-block">
+            <div class="pro-card-time">Approx. 45 min</div>
+            <div class="pro-card-price">¥5,500<small>〜</small></div>
+          </div>
+        </div>
+        <hr>
+        <p class="pro-card-copy">
+          声枯れ・喉の詰まり感・首こりなど、<strong>気になる箇所に集中アプローチ</strong>。<br>
+          部位数に応じて ¥5,500〜¥8,800。<br>
+          「今日だけこれを何とかしたい」という日に。
+        </p>
+        <div class="pro-tags">
+          <span class="pro-tag">声枯れ即日対応</span>
+          <span class="pro-tag">喉の詰まり感</span>
+          <span class="pro-tag">集中ケア</span>
+        </div>
+      </div>
+
+      <div class="pro-card">
+        <div class="pro-card-badge">初回</div>
+        <div class="pro-card-top">
+          <div>
+            <div class="pro-card-name">トライアルコース</div>
+            <div class="pro-card-en">Trial Course</div>
+          </div>
+          <div class="pro-card-price-block">
+            <div class="pro-card-time">Approx. 90 min</div>
+            <div class="pro-card-price">¥8,800</div>
+          </div>
+        </div>
+        <hr>
+        <p class="pro-card-copy">
+          <strong>カウンセリング＋声のケア体験</strong>。<br>
+          声の使い方・生活習慣・東洋医学的な体質まで丁寧に聴き、<br>
+          あなただけのケアプランを提案します。まず、声を聴かせてください。
+        </p>
+        <div class="pro-tags">
+          <span class="pro-tag">初回限定</span>
+          <span class="pro-tag">体質診断</span>
+          <span class="pro-tag">ケアプラン提案</span>
+        </div>
+      </div>
+
+    </div>
+
+    <div style="margin-top: 48px; padding: 32px 36px; border: 1px solid rgba(201,169,110,0.25); background: #181410; display:flex; align-items:center; justify-content:space-between; gap:24px; flex-wrap:wrap;">
+      <div>
+        <p style="font-family:'Cormorant Garamond',serif; font-size:13px; letter-spacing:0.3em; color:var(--gold); text-transform:uppercase; margin-bottom:10px;">Before / After · 施術の記録</p>
+        <p style="font-size:15px; color:#B0A898; letter-spacing:0.07em; line-height:2;">
+          施術前後の変化や、クライアントの声はInstagramで発信しています。<br>
+          実際のケアの様子・ビフォーアフターをご覧ください。
+        </p>
+      </div>
+      <a href="https://www.instagram.com/himutaka.voicecare/?hl=ja" target="_blank" rel="noopener"
+         style="display:inline-flex; align-items:center; gap:10px; font-family:'Noto Serif JP',serif; font-size:13px; letter-spacing:0.2em; color:#0F0D0B; background:var(--gold); padding:14px 28px; text-decoration:none; white-space:nowrap; flex-shrink:0; transition:background 0.25s;"
+         onmouseover="this.style.background='#E8D5A3'" onmouseout="this.style.background='var(--gold)'">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+        </svg>
+        Instagramを見る
+      </a>
+    </div>
+  </div>
+
+  <!-- 法人・現場出張 -->
+  <div class="pro-section" style="padding-top: 0;">
+    <div class="pro-section-label">法人・現場出張</div>
+
+    <div style="background: rgba(201,169,110,0.06); border: 1px solid rgba(201,169,110,0.2); padding: 24px 28px; margin-bottom: 28px;">
+      <p style="font-size: 15px; color: #B0A898; letter-spacing: 0.07em; line-height: 2;">
+        公演帯同・スタジオ出張など、現場でのケアにも対応しています。<br>
+        条件・内容はケースによって異なるため、まずはお気軽にご相談ください。
+      </p>
+    </div>
+
+    <div style="display:flex; flex-direction:column; gap:2px;">
+
+      <div style="background:#181410; border:1px solid rgba(201,169,110,0.15); padding:32px 32px 28px;">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:20px; flex-wrap:wrap;">
+          <div>
+            <div style="font-size:18px; font-weight:600; letter-spacing:0.12em; color:#EDE8DF; margin-bottom:6px;">劇場・ライブ帯同プラン</div>
+            <div style="font-family:'Cormorant Garamond',serif; font-style:italic; font-size:13px; color:var(--gold-dim); letter-spacing:0.1em;">Theater / Live Tour Support</div>
+          </div>
+          <div style="text-align:right; flex-shrink:0;">
+            <div style="font-family:'Cormorant Garamond',serif; font-size:12px; letter-spacing:0.2em; color:#8A8070; text-transform:uppercase; margin-bottom:4px;">要相談</div>
+            <div style="font-family:'Cormorant Garamond',serif; font-size:26px; color:var(--gold-light); letter-spacing:0.05em;">ASK</div>
+          </div>
+        </div>
+        <hr style="border:none; border-top:1px solid rgba(201,169,110,0.12); margin:16px 0;">
+        <p style="font-size:15px; color:#9A9080; letter-spacing:0.06em; line-height:2;">
+          公演期間中の定期ケア・現場待機など、キャスト・出演者のコンディション管理をサポートします。期間・頻度・人数に応じてご提案します。
+        </p>
+        <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:16px;">
+          <span class="pro-tag">定期ケア</span><span class="pro-tag">現場待機</span><span class="pro-tag">複数人対応</span><span class="pro-tag">条件応相談</span>
+        </div>
+      </div>
+
+      <div style="background:#181410; border:1px solid rgba(201,169,110,0.15); padding:32px 32px 28px;">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:20px; flex-wrap:wrap;">
+          <div>
+            <div style="font-size:18px; font-weight:600; letter-spacing:0.12em; color:#EDE8DF; margin-bottom:6px;">スタジオ出張ケア</div>
+            <div style="font-family:'Cormorant Garamond',serif; font-style:italic; font-size:13px; color:var(--gold-dim); letter-spacing:0.1em;">Studio / Recording Support</div>
+          </div>
+          <div style="text-align:right; flex-shrink:0;">
+            <div style="font-family:'Cormorant Garamond',serif; font-size:12px; letter-spacing:0.2em; color:#8A8070; text-transform:uppercase; margin-bottom:4px;">要相談</div>
+            <div style="font-family:'Cormorant Garamond',serif; font-size:26px; color:var(--gold-light); letter-spacing:0.05em;">ASK</div>
+          </div>
+        </div>
+        <hr style="border:none; border-top:1px solid rgba(201,169,110,0.12); margin:16px 0;">
+        <p style="font-size:15px; color:#9A9080; letter-spacing:0.06em; line-height:2;">
+          収録・レコーディング現場への出張。収録前後のコンディション調整に対応します。スケジュールに合わせて柔軟にご相談ください。
+        </p>
+        <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:16px;">
+          <span class="pro-tag">収録前後</span><span class="pro-tag">レコーディング</span><span class="pro-tag">日程応相談</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 出張料金 -->
+  <div class="pro-section" style="padding-top: 0;">
+    <div class="pro-section-label">出張料金</div>
+    <div class="pro-travel">
+      <table class="travel-table">
+        <thead><tr><th>移動時間（片道）</th><th style="text-align:right; font-size:11px; letter-spacing:0.25em; color: var(--gold); font-weight:300;">出張料金</th></tr></thead>
+        <tbody>
+          <tr><td>30分圏内</td><td>無料</td></tr>
+          <tr><td>30分〜1時間</td><td>¥1,500</td></tr>
+          <tr><td>1時間〜1時間30分</td><td>¥2,000</td></tr>
+          <tr><td>1時間30分〜2時間</td><td>¥3,000</td></tr>
+          <tr><td>遠方</td><td>実費（条件により応相談）</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div style="padding: 0 24px;">
+    <div class="pro-cta">
+      <p class="pro-cta-title">まずは気軽にご相談から。</p>
+      <p class="pro-cta-sub">
+        次の本番を、ベストコンディションで迎えてください。<br>
+        ご予約・お問い合わせはLINEから。
+      </p>
+      <a href="https://lin.ee/868gqqno" class="pro-cta-btn">LINEで予約する</a>
+    </div>
+  </div>
+
+  <footer class="pro-footer">
+    <p>ヒムタカ Mobile ACP · 出張専門 Voice Care Acupuncture · Kameoka, Kyoto</p>
+  </footer>
+</div>
+
+<!-- ════════════════════════════════════════
+     GENERAL PAGE
+════════════════════════════════════════ -->
+<div id="page-gen" class="page">
+
+  <section class="gen-hero">
+    <p class="gen-eyebrow">For General Care · 日常のケアに</p>
+    <h1 class="gen-title">
+      体を、整える。
+      <em>Acupuncture & Manual Therapy</em>
+    </h1>
+    <p class="gen-catch">
+      鍼灸・手技療法で、<strong>あなたの日常をラクにする</strong>。<br>
+      出張専門だから、自宅でリラックスしながら受けられます。<br>
+      肩こり・腰痛・疲れが抜けない方へ。
+    </p>
+    <div class="gen-rule"></div>
+  </section>
+
+  <!-- value props -->
+  <div class="gen-section">
+    <div class="gen-section-label">出張鍼灸だから</div>
+    <div class="gen-values">
+      <div class="gen-value">
+        <div class="gv-icon">🏡</div>
+        <div class="gv-title">自宅でそのまま休める</div>
+        <div class="gv-desc">施術後の眠気をそのまま休息に変換。移動の必要なし。</div>
+      </div>
+      <div class="gen-value">
+        <div class="gv-icon">🕐</div>
+        <div class="gv-title">スケジュールに合わせて</div>
+        <div class="gv-desc">仕事帰り・育児の合間・週末など柔軟に対応します。</div>
+      </div>
+      <div class="gen-value">
+        <div class="gv-icon">👤</div>
+        <div class="gv-title">完全プライベート</div>
+        <div class="gv-desc">待合室なし。あなただけの空間で受けられます。</div>
+      </div>
+    </div>
+
+    <div class="gen-reassure">
+      <p>
+        <strong>鍼灸が初めての方も大歓迎です。</strong><br>
+        痛みが不安な方・何から始めればいいかわからない方は、<br>
+        まずトライアルコースでお気軽にご相談ください。
+      </p>
+    </div>
+
+    <!-- 差別化ポイント -->
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:2px; margin-bottom:56px;">
+      <div style="background:#fff; border:1px solid rgba(45,74,62,0.12); padding:28px 24px;">
+        <div style="font-family:'Cormorant Garamond',serif; font-size:13px; letter-spacing:0.25em; color:#4A7060; text-transform:uppercase; margin-bottom:12px;">資格</div>
+        <div style="font-size:16px; font-weight:600; color:#2A2520; letter-spacing:0.08em; margin-bottom:8px;">はり師・きゅう師<br>柔道整復師</div>
+        <div style="font-size:14px; color:#5A5448; line-height:1.9; letter-spacing:0.05em;">国家資格を持つ施術者が、症状に合わせて鍼灸と手技療法を組み合わせます。</div>
+      </div>
+      <div style="background:#fff; border:1px solid rgba(45,74,62,0.12); padding:28px 24px;">
+        <div style="font-family:'Cormorant Garamond',serif; font-size:13px; letter-spacing:0.25em; color:#4A7060; text-transform:uppercase; margin-bottom:12px;">視点</div>
+        <div style="font-size:16px; font-weight:600; color:#2A2520; letter-spacing:0.08em; margin-bottom:8px;">全身を診る<br>声のケアの視点</div>
+        <div style="font-size:14px; color:#5A5448; line-height:1.9; letter-spacing:0.05em;">声のケアで培った「体全体のつながりを診る視点」で、お身体の悩みにアプローチします。</div>
+      </div>
+    </div>
+
+    <div class="gen-section-label">お悩みの部位から選ぶ</div>
+
+    <!-- 部位カード グリッド -->
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 2px; margin-bottom: 40px;">
+
+      <!-- 肩・首 -->
+      <div class="gen-card">
+        <div style="display:flex; align-items:baseline; gap:12px; margin-bottom:10px;">
+          <span style="font-family:'Cormorant Garamond',serif; font-size:32px; color:#4A7060; font-style:italic; line-height:1;">01</span>
+          <div>
+            <div class="gen-card-name">肩・首のこり</div>
+            <div class="gen-card-en">Shoulder / Neck</div>
+          </div>
+        </div>
+        <hr>
+        <p class="gen-card-copy">
+          デスクワーク・スマホの使いすぎで固まった肩・首。<strong>頭が重い、回しにくい、夕方になると悪化する</strong>——そんな方に。筋緊張を緩め、血流を回復させます。
+        </p>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:18px; padding-top:14px; border-top:1px solid rgba(45,74,62,0.1);">
+          <div class="gen-tags" style="margin-top:0;">
+            <span class="gen-tag">鍼灸</span>
+            <span class="gen-tag">手技療法</span>
+          </div>
+          <span style="font-family:'Cormorant Garamond',serif; font-size:20px; color:#2D4A3E; white-space:nowrap;">¥5,500〜</span>
+        </div>
+      </div>
+
+      <!-- 腰 -->
+      <div class="gen-card">
+        <div style="display:flex; align-items:baseline; gap:12px; margin-bottom:10px;">
+          <span style="font-family:'Cormorant Garamond',serif; font-size:32px; color:#4A7060; font-style:italic; line-height:1;">02</span>
+          <div>
+            <div class="gen-card-name">腰痛・腰のだるさ</div>
+            <div class="gen-card-en">Low Back</div>
+          </div>
+        </div>
+        <hr>
+        <p class="gen-card-copy">
+          長時間座っていると痛い、朝起き上がりにくい、<strong>慢性的に腰が重い</strong>。筋肉・筋膜へのアプローチで、動きやすい体に整えます。
+        </p>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:18px; padding-top:14px; border-top:1px solid rgba(45,74,62,0.1);">
+          <div class="gen-tags" style="margin-top:0;">
+            <span class="gen-tag">鍼灸</span>
+            <span class="gen-tag">ストレッチ</span>
+          </div>
+          <span style="font-family:'Cormorant Garamond',serif; font-size:20px; color:#2D4A3E; white-space:nowrap;">¥5,500〜</span>
+        </div>
+      </div>
+
+      <!-- 頭痛 -->
+      <div class="gen-card">
+        <div style="display:flex; align-items:baseline; gap:12px; margin-bottom:10px;">
+          <span style="font-family:'Cormorant Garamond',serif; font-size:32px; color:#4A7060; font-style:italic; line-height:1;">03</span>
+          <div>
+            <div class="gen-card-name">頭痛・眼精疲労</div>
+            <div class="gen-card-en">Headache / Eye Strain</div>
+          </div>
+        </div>
+        <hr>
+        <p class="gen-card-copy">
+          毎週のように頭痛がある、薬を飲むほどではないが頭が重い、<strong>目の奥が疲れる・しょぼしょぼする</strong>。後頭部・側頭部の筋緊張と血流にアプローチし、根本から楽にします。
+        </p>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:18px; padding-top:14px; border-top:1px solid rgba(45,74,62,0.1);">
+          <div class="gen-tags" style="margin-top:0;">
+            <span class="gen-tag">鍼灸</span>
+            <span class="gen-tag">頭蓋・頸部</span>
+          </div>
+          <span style="font-family:'Cormorant Garamond',serif; font-size:20px; color:#2D4A3E; white-space:nowrap;">¥5,500〜</span>
+        </div>
+      </div>
+
+      <!-- 疲労・自律神経 -->
+      <div class="gen-card">
+        <div style="display:flex; align-items:baseline; gap:12px; margin-bottom:10px;">
+          <span style="font-family:'Cormorant Garamond',serif; font-size:32px; color:#4A7060; font-style:italic; line-height:1;">04</span>
+          <div>
+            <div class="gen-card-name">疲労・自律神経の乱れ</div>
+            <div class="gen-card-en">Fatigue / Autonomic</div>
+          </div>
+        </div>
+        <hr>
+        <p class="gen-card-copy">
+          寝ても疲れが取れない、気力がわかない、<strong>なんとなくずっとしんどい</strong>。全身の緊張を緩め、自律神経を整えることで、体の回復力を引き出します。
+        </p>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:18px; padding-top:14px; border-top:1px solid rgba(45,74,62,0.1);">
+          <div class="gen-tags" style="margin-top:0;">
+            <span class="gen-tag">全身鍼灸</span>
+            <span class="gen-tag">自律神経</span>
+          </div>
+          <span style="font-family:'Cormorant Garamond',serif; font-size:20px; color:#2D4A3E; white-space:nowrap;">¥11,000〜</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- 料金の補足 -->
+    <div class="gen-reassure" style="margin-bottom: 48px;">
+      <p>
+        料金は症状・部位数・施術時間によって変わります。<br>
+        <strong>まずはLINEでお気軽にご相談ください。</strong>状態をお聞きした上で、最適なコースをご提案します。
+      </p>
+    </div>
+
+    <!-- トライアル -->
+    <div class="gen-section-label">はじめての方へ</div>
+    <div class="gen-cards">
+      <div class="gen-card featured">
+        <div class="gen-card-badge">初回おすすめ</div>
+        <div class="gen-card-top">
+          <div>
+            <div class="gen-card-name">トライアルコース</div>
+            <div class="gen-card-en">Trial Course</div>
+          </div>
+          <div class="gen-card-price-block">
+            <div class="gen-card-time">Approx. 90 min</div>
+            <div class="gen-card-price">¥8,800</div>
+          </div>
+        </div>
+        <hr>
+        <p class="gen-card-copy">
+          <strong>丁寧なカウンセリング＋ケア体験</strong>。どんな状態で、何に困っているかをしっかりお聞きします。「どの部位か迷っている」「鍼灸が初めてで不安」という方もこちらからどうぞ。
+        </p>
+        <div class="gen-tags">
+          <span class="gen-tag">初回限定</span>
+          <span class="gen-tag">カウンセリング込み</span>
+          <span class="gen-tag">初めての方歓迎</span>
+        </div>
+      </div>
+    </div>
+
+
+  <!-- 出張料金 -->
+  <div class="gen-section" style="padding-top: 0;">
+    <div class="gen-section-label">出張料金</div>
+    <div class="gen-travel">
+      <table class="travel-table">
+        <thead><tr><th>移動時間（片道）</th><th style="text-align:right; font-size:11px; letter-spacing:0.25em; color:#4A7060; font-weight:300;">出張料金</th></tr></thead>
+        <tbody>
+          <tr><td>30分圏内</td><td>無料</td></tr>
+          <tr><td>30分〜1時間</td><td>¥1,500</td></tr>
+          <tr><td>1時間〜1時間30分</td><td>¥2,000</td></tr>
+          <tr><td>1時間30分〜2時間</td><td>¥3,000</td></tr>
+          <tr><td>遠方</td><td>実費（条件により応相談）</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div style="padding: 0 24px;">
+    <div class="gen-cta">
+      <p class="gen-cta-title">その疲れ、<br>出張鍼灸で解決しませんか。</p>
+      <p class="gen-cta-sub">
+        お悩みをLINEでお気軽にご相談ください。<br>
+        まずはトライアルコースから。
+      </p>
+      <a href="https://lin.ee/868gqqno" class="gen-cta-btn">LINEでご相談・ご予約</a>
+    </div>
+  </div>
+
+  <footer class="gen-footer">
+    <p>ヒムタカ Mobile ACP · 出張専門 Acupuncture · Kameoka, Kyoto</p>
+  </footer>
+</div>
+
+<script>
+// ── 診断フロー ──
+let dLastStep = 'd-step1';
+let dDestPage = 'pro'; // 診断結果に応じたページ
+
+function dShowStep(id) {
+  document.querySelectorAll('.diag-step').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+function dGoStep2(type) {
+  dLastStep = 'd-step2-' + type;
+  dDestPage = (type === 'general') ? 'gen' : 'pro';
+  dShowStep('d-step2-' + type);
+}
+
+function dShowResult(type, dest) {
+  dDestPage = dest;
+  dLastStep = 'd-step2-' + (dest === 'pro' ? 'performer' : 'general');
+  dShowStep('d-result-' + type);
+}
+
+function dShowTrial(dest) {
+  dDestPage = dest;
+  dShowStep('d-result-trial');
+}
+
+function dGoBack(target) {
+  dShowStep(target);
+}
+
+function dRestart() {
+  dLastStep = 'd-step1';
+  dDestPage = 'pro';
+  dShowStep('d-step1');
+}
+
+// 診断後「詳しく見る」でページへ遷移
+function dGoPage() {
+  if (dDestPage === 'pro') {
+    choosePro();
+  } else {
+    chooseGen();
+  }
+}
+
+// ── ページ遷移 ──
+function choosePro() {
+  const gate = document.getElementById('gate');
+  const page = document.getElementById('page-pro');
+  const btn  = document.getElementById('back-pro');
+  gate.classList.add('hidden');
+  page.classList.add('active');
+  btn.classList.add('visible');
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => { page.classList.add('visible'); });
+  });
+  window.scrollTo(0, 0);
+}
+
+function chooseGen() {
+  const gate = document.getElementById('gate');
+  const page = document.getElementById('page-gen');
+  const btn  = document.getElementById('back-gen');
+  gate.classList.add('hidden');
+  page.classList.add('active');
+  btn.classList.add('visible');
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => { page.classList.add('visible'); });
+  });
+  window.scrollTo(0, 0);
+}
+
+function goBack() {
+  document.getElementById('gate').classList.remove('hidden');
+  document.getElementById('page-pro').classList.remove('active','visible');
+  document.getElementById('page-gen').classList.remove('active','visible');
+  document.getElementById('back-pro').classList.remove('visible');
+  document.getElementById('back-gen').classList.remove('visible');
+  dRestart();
+  window.scrollTo(0, 0);
+}
+</script>
+</body>
+</html>
